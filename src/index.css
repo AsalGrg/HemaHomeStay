@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer utilities{
+    .hero_layout{
+        @apply ~px-[24px]/[80px]
+    }
+
+    .hero_header{
+        @apply ~text-[48px]/[120px] leading-[100%] font-[600] font-sansita text-primary_white tracking-tighter
+    }
+
+    .para{
+        @apply ~text-[16px]/[24px] font-lato;
+    }
+
+    .mini-header{
+        @apply ~text-[24px]/[32px];
+        @apply font-bold font-lato;
+    }
+
+    .layout{
+        @apply ~px-[24px]/[80px] ~py-[24px]/[80px]
+    }
+
+    
+    .gap-small{
+        @apply ~gap-[18px]/[36px]
+    }
+
+    .gap-big{
+        @apply ~gap-[32px]/[64px]
+    }
+
+    p{
+        @apply font-lato;
+    }
+}
