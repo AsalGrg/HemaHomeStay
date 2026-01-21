@@ -65,7 +65,7 @@ const EachList = ({ Odd, Title, BulletPoints, img, Number }) => {
                             {BulletPoints.map((each, index) => (
                                 <p
                                     key={index}
-                                    className="relative before:content-['➤'] before:text-secondary_blue before:mr-2"
+                                    className="relative before:content-['➤'] before:text-secondary_blue before:mr-2 para-small"
                                 >
                                     {each}
                                 </p>

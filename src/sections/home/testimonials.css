@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* .swiper-wrapper{
+    @apply flex justify-center items-center
+}
+
+*/
+.testimonials .swiper-slide{
+    /* donot put width on the sliders, it will break responsiveness. Width should be managed by the slidesPerView option */
+    @apply !scale-[0.8] !min-h-[50vmin] aspect-square;
+    @apply relative;
+    @apply before:content-[''] before:absolute before:inset-0 opacity-40;
+    @apply  border-2 border-[#777777]
+
+}
+.testimonials .swiper-slide-active {
+    
+    @apply !scale-100 before:content-none opacity-100;
+    @apply border-2 border-secondary_blue;
+  }

@@ -1,124 +1,94 @@
 import React, { useEffect, useRef, useState } from 'react'
+import Button from '../../components/Button'
 
+import { Navigation, Pagination, A11y } from 'swiper/modules';
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
+import './rooms.css'
+const EachRoom = ({ image }) => {
+
+    return (
+        <SwiperSlide className='each_img h-[60%] relative'>
+            <div className='w-full h-full' >
+                <img src="/siklesh_1.jpg" alt="" className='object-cover w-full h-full' />
+            </div>
+
+
+            <div className='h-full w-full absolute inset-0 bg-slate-600/40'>
+            </div>
+
+        </SwiperSlide>
+    )
+}
+
+
+const RoomDetails = ({ roomName, price }) => {
+    return (
+        <div className='flex flex-col'>
+            <p className='capitalize mini-header !text-primary_white'>{roomName}</p>
+            <div className='flex items-end text-primary_white'>
+                <p className='para'>{price}/</p>
+                <p>day</p>
+            </div>
+        </div>
+    )
+}
 const Rooms = () => {
-
-    const [roomDisplay, setRoomDisplay] = useState(0)
-    let prevRoomDisplay = useRef(null)
-
-    let slideRef = useRef(null)
-
-    let activeClassList = 'w-[80vw]';
-    let nonActiveClassList = 'w-[20vw]';
 
     const rooms = [
         {
-            roomNo: 1,
+            slide: 1,
             roomName: "Double Room",
             rommPrice: "2200",
             roommPicture: "siklesh_1.jpg"
         },
         {
-            roomNo: 2,
+            slide: 2,
             roomName: "Double Room",
             rommPrice: "2200",
             roommPicture: "siklesh_1.jpg"
         },
 
         {
-            roomNo: 3,
+            slide: 3,
             roomName: "Double Room",
             rommPrice: "2200",
             roommPicture: "siklesh_1.jpg"
         },
 
     ]
-    function addRoomDisplay() {
-        if (roomDisplay + 1 < rooms.length) {
-            prevRoomDisplay.current = roomDisplay
-            setRoomDisplay(roomDisplay + 1)
-        }
-    }
 
-    function decreaseRoomDisplay() {
-        if (roomDisplay > 0) {
-            prevRoomDisplay.current = roomDisplay
-            setRoomDisplay(roomDisplay - 1)
-            console.log('nnn')
-        }
-    }
-
-
-    useEffect(() => {
-        changeSlideFront();
-
-    }, [roomDisplay])
-
-
-    function changeSlideFront() {
-
-        console.log("jjj", roomDisplay)
-        console.log("kkkk", prevRoomDisplay.current)
-
-
-        if (prevRoomDisplay.current < roomDisplay) {
-            slideRef.current.style.transform = `translateX(-${18 * roomDisplay}%)`;
-            changeSlideClass();
-        }
-
-        else if (prevRoomDisplay.current > roomDisplay) {
-            console.log("ma yeta aayera")
-            slideRef.current.style.transform = `translateX(-${18*roomDisplay}%)`;
-            changeSlideClass();
-        }
-
-        function changeSlideClass() {
-            slideRef.current.querySelectorAll('div').forEach(each => {
-                if (each.dataset.slide == roomDisplay) {
-                    console.log('helll')
-                    console.log(each)
-                    each.classList.remove(nonActiveClassList)
-                    each.classList.add(activeClassList)
-                }
-                else if (each.dataset.slide == prevRoomDisplay.current) {
-                    console.log("first")
-                    each.classList.remove(activeClassList)
-                    each.classList.add(nonActiveClassList)
-                }
-            });
-        }
-    }
     return (
-        <section className=' h-[140vh] bg-gradient-to-b from-secondary_blue from-[50%] to-primary_white flex flex-col gap-big  ~pb-[24px]/[80px] relative overflow-hidden'>
+        <section className='lg:h-[160vh] sm:h-[99vh] h-[80vh] bg-gradient-to-b from-secondary_blue from-[40%] to-primary_white to-[100%] ~pb-[24px]/[80px] relative overflow-hidden layout-no-lr flex flex-col'>
 
-            <div className='layout h-[100%]'>
+            <div className='h-fit layout-no-tb'>
                 <div className='w-[100%] text-center'>
                     <h2 className='text-primary_white hero_header !uppercase'>Rooms.</h2>
                     <p className='para text-end text-primary_white sm:w-[70%] '>find <span className='text-accent_yellow'>rooms</span> suitable for your stay.</p>
                 </div>
 
-                <div className='w-[100%]  h-[100%] relative'>
+                <div className='w-[100%] h-[100%]'>
 
-                    <div className='h-[100%] border-accent_yellow border-solid border-[1px] absolute w-[80%] -translate-x-[50%] z-0'></div>
+                    {/* yellow line */}
+                    <div className='h-[75%] border-accent_yellow border-solid border-[1px] absolute w-[80%] -translate-x-[50%] z-0'></div>
 
 
                     <div className='flex justify-between ~py-[16px]/[32px]'>
-                        <div className='flex flex-col'>
-                            <p className='capitalize mini-header !text-primary_white'>Double Bed</p>
-                            <div className='flex items-end text-primary_white'>
-                                <p className='para'>Rs. 2800/</p>
-                                <p>day</p>
-                            </div>
-                        </div>
+                        <RoomDetails roomName={'Double Bed'} price={2000} />
 
                         <div className='flex gap-small w-fit'>
                             <div className='w-[50%]'>
-                                <i className="fa-solid fa-arrow-left mini-header text-primary_white cursor-pointer"
-                                    onClick={decreaseRoomDisplay}
+                                <i className="fa-solid fa-arrow-left mini-header text-primary_white cursor-pointer swiper-button-prev-custom"
                                 ></i>
                             </div>
                             <div className='w-[50%]'>
-                                <i className="fa-solid fa-arrow-right  w-[100%] mini-header text-primary_white cursor-pointer "
-                                    onClick={addRoomDisplay}
+                                <i className="fa-solid fa-arrow-right  w-[100%] mini-header text-primary_white cursor-pointer swiper-button-next-custom"
                                 ></i>
                             </div>
                         </div>
@@ -130,23 +100,65 @@ const Rooms = () => {
 
 
             {/* room slider */}
-            <div className='absolute w-[100%] bottom-4 h-[60%] flex gap-small items-center overflow-hidden ~pl-[24px]/[80px] '>
+            <div className=' w-[100%] flex items-center relative h-full'>
+                <Swiper
+                    className='rooms h-full w-full'
+                    modules={[Navigation, Pagination, A11y]}
+                    spaceBetween={5}
+                    slidesPerView={1}
+                    navigation={{
+                        nextEl: '.swiper-button-next-custom',
+                        prevEl: '.swiper-button-prev-custom',
+                    }}
 
-                <div className='main_container h-full flex gap-small items-center' ref={slideRef}>
-                    <div className='each_img w-[80vw] aspect-square bg-purple-300' data-slide={0}>
-                        <img src="/siklesh_1.jpg" alt="" className='object-cover w-full aspect-square self-center' />
-                    </div>
 
-                    <div className='each_img w-[30vw] aspect-square bg-purple-300' data-slide={1}>
-                        <img src="/siklesh_1.jpg" alt="" className='object-cover w-full aspect-square' />
-                    </div>
+                    initialSlide={0}
+                    // pagination={{ clickable: true }}
+                    slidesOffsetBefore={30}
+                    slidesOffsetAfter={80}
+                    onSwiper={(swiper) => console.log(swiper)}
+                    onSlideChange={() => console.log('slide change')}
 
-                    <div className='each_img w-[30vw] aspect-square bg-purple-300' data-slide={2}>
-                        <img src="/siklesh_1.jpg" alt="" className='object-cover w-full aspect-square' />
-                    </div>
-                </div>
+                    breakpoints={{
+                        640: {
+                            slidesPerView: 1.2,
+                            spaceBetween: 10,
+                            slidesOffsetBefore:80,
+                            slidesOffsetAfter:160
+                        }
+                    }}
+                >
+
+                    <SwiperSlide className='h-full'>
+                        <div className='h-[100%] w-full relative'>
+                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
+                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
+                                <Button color={'primary'} text={'Book Now'} />
+                            </div>
+                        </div>
+                    </SwiperSlide>
+
+                    <SwiperSlide className='h-full'>
+                        <div className='h-[100%] w-full relative'>
+                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
+                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
+                                <Button color={'primary'} text={'Book Now'} />
+                            </div>
+                        </div>
+                    </SwiperSlide>
+
+                    <SwiperSlide className='h-full'>
+                        <div className='h-[100%] w-full relative'>
+                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
+                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
+                                <Button color={'primary'} text={'Book Now'} />
+                            </div>
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
 
             </div>
+
 
         </section >
     )

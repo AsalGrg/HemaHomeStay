@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.swiper-wrapper{
+    @apply flex items-center
+}
+
+
+.rooms .swiper-slide{
+    /* donot put width on the sliders, it will break responsiveness. Width should be managed by the slidesPerView option */
+    @apply !scale-[0.8] h-[100%];
+    @apply relative;
+    @apply before:content-[''] before:absolute before:inset-0 opacity-70;
+
+
+}
+.rooms .swiper-slide-active {
+    
+    @apply !scale-100 before:content-none opacity-100;
+  }
+
+
+.rooms .button-container{
+    @apply hidden
+}
+
+.rooms .swiper-slide-active .button-container{
+    @apply flex;
+}

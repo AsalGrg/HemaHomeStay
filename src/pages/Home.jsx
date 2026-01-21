@@ -1,7 +1,6 @@
 import React from 'react'
 import Button from '../components/Button'
-
-
+import 'swiper/css';
 
 const HeroVideo = () => {
     return (

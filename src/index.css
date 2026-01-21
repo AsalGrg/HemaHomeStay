@@ -9,13 +9,21 @@
     }
 
     .hero_header{
-        @apply ~text-[48px]/[120px] leading-[100%] font-[600] font-sansita text-primary_white tracking-tighter
+        @apply ~text-[48px]/[120px] leading-[100%] font-[600] font-sansita text-primary_white tracking-normal
     }
+
+    .big_header{
+        @apply ~text-[120px]/[220px] leading-[90%] font-[600] font-sansita tracking-normal
+    }
+
 
     .para{
         @apply ~text-[16px]/[24px] font-lato;
     }
 
+    .para-small{
+         @apply ~text-[12px]/[20px] font-lato;
+    }
     .mini-header{
         @apply ~text-[24px]/[32px];
         @apply font-bold font-lato;
@@ -23,6 +31,21 @@
 
     .layout{
         @apply ~px-[24px]/[80px] ~py-[24px]/[80px]
+    }
+
+
+      .layout-no-lr{
+        @apply ~py-[24px]/[86px]
+    }
+
+
+      .layout-no-tb{
+        @apply ~px-[24px]/[80px]
+    }
+
+
+    .layout-rooms{
+        @apply ~px-[24px]/[80px] ~py-[16px]/[32px]
     }
 
     
