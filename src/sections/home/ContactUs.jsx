@@ -8,7 +8,7 @@ function ContactForm() {
     const [email, setEmail] = useState('')
     const [reason, setReason] = useState('')
     const [message, setMessage] = useState('')
-
+    const [number, setNumber] = useState('')
 
     const [error, seterror] = useState('')
     const [success, setsuccess] = useState('')
@@ -24,6 +24,11 @@ function ContactForm() {
         // Optional: Add email validation
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
+            seterror('Please enter a valid email address');
+            return false;
+        }
+
+        if(!number.length!==10){
             seterror('Please enter a valid email address');
             return false;
         }
@@ -49,9 +54,10 @@ function ContactForm() {
             time: currentTime,
             email: email,
             reason: reason,
-            name:name,
+            name: name,
+            number:number,
             message: message
-        },{publicKey: 'oh8-Tb8hkxHVQR0Ub'})
+        }, { publicKey: 'oh8-Tb8hkxHVQR0Ub' })
 
             .then(() => {
                 seterror('')
@@ -92,6 +98,16 @@ function ContactForm() {
                 </div>
 
                 <div className='w-[100%] rounded-md'>
+                    <label htmlFor="email" className='text-primary_white'>Your Phone number</label>
+                    <div className='w-full bg-primary_white rounded-md'>
+                        <input type="number" id="number" required placeholder='Eg. 9303000030' className='w-full ~p-[8px]/[12px] rounded-md bg-secondary_blue/80 placeholder:text-slate-200 text-primary_white'
+                            value={number}
+                            onChange={(e) => setNumber(e.target.value)}
+                        />
+                    </div>
+                </div>
+
+                <div className='w-[100%] rounded-md'>
                     <label htmlFor="email" className='text-primary_white'>Your Email</label>
                     <div className='w-full bg-primary_white rounded-md'>
                         <input type="email" id="email" required placeholder='Eg. johndoe@gmail.com' className='w-full ~p-[8px]/[12px] rounded-md bg-secondary_blue/80 placeholder:text-slate-200 text-primary_white'
@@ -101,12 +117,13 @@ function ContactForm() {
                     </div>
                 </div>
 
+
                 <div className='w-[100%] rounded-md'>
                     <label htmlFor="name" className='text-primary_white'>Select Reason</label>
                     <div className='w-full bg-primary_white rounded-md'>
                         <select type="text" id="name" placeholder='Eg. John Doe' className='w-full ~p-[8px]/[12px] rounded-md bg-secondary_blue/80 placeholder:text-slate-200 text-primary_white'
-                        value={reason}
-                        onChange={(e)=>setReason(e.target.value)}
+                            value={reason}
+                            onChange={(e) => setReason(e.target.value)}
                         >
                             <option value="" selected disabled>Select</option>
                             <option value="Room Booking">Room Booking</option>

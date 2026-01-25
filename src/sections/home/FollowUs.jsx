@@ -62,7 +62,7 @@ const FollowUs = () => {
 
 
     return (
-        <section className='layout flex flex-col gap-big items-center justify-center bg-primary_white minh-h-[80vh]:' id='follow_us' ref={followUsRef}
+        <section className='layout flex flex-col gap-big items-center justify-center bg-primary_white minh-h-[90vh]:' id='follow_us' ref={followUsRef}
         >
             <div className='w-[100%] text-center flex flex-col gap-small'>
                 <h2 className='!text-secondary_blue hero_header text-center !uppercase'>Follow Our <br /><span className='text-primary_black'>Journey.</span></h2>
