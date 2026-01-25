@@ -29,7 +29,7 @@ function ContactForm() {
         }
 
         if(!number.length!==10){
-            seterror('Please enter a valid email address');
+            seterror('Please enter a valid contact');
             return false;
         }
 
