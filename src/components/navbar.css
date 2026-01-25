@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.active{
+    @apply text-primary_white font-bold
+}
+
+
+.non-active{
+    @apply font-light text-primary_white
+}

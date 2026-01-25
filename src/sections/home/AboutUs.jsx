@@ -1,9 +1,32 @@
-import React from 'react'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { SplitText } from 'gsap/SplitText';
+import React, { forwardRef, useRef } from 'react'
 
-const PhotoGrid = () => {
+const PhotoGrid = forwardRef((ref) => {
+    useGSAP(() => {
+        gsap.from('img', {
+            scrollTrigger: {
+                trigger: ref.current,  // Use ref.current instead of '#about_us'
+                start: 'top 80%',
+                end: "bottom 20%",
+                toggleActions: 'play none none reverse',
+            },
+            scale: 0.9,
+            autoAlpha: 0,
+            opacity: 0,
+            stagger: {
+                each:0.1,
+                from:'center'
+            },
+            duration: 0.5,
+            ease: 'power1.out',
+
+        });
+    }, { scope: ref });
 
     return (
-        <div className='w-[100%] sm:w-[45%] sm:h-[100vh] h-[50vh] flex ~gap-[8px]/[16px] relative'>
+        <div className='w-[100%] lg:w-[45%] lg:h-[100vh] sm:50vmin h-[50vh] flex ~gap-[8px]/[16px] relative' ref={ref}>
             <img src="/siklesh_5.jpg" alt="" className='w-[54%] h-[38%] object-cover rounded-lg absolute bottom-0 -left-[5%]' />
             <div className='w-[50%] h-full flex flex-col ~gap-[8px]/[16px]'>
                 <img src="/siklesh_2.jpg" alt="" className='w-[100%] h-[60%] object-cover rounded-lg' />
@@ -13,11 +36,12 @@ const PhotoGrid = () => {
             </div>
         </div>
     )
-}
+});
 
 const Services = () => {
+
     return (
-        <div className='w-[100%] flex flex-col gap-small'>
+        <div className='w-[100%] flex flex-col gap-small' id='services_container'>
 
             <EachList Odd={true} BulletPoints={['Clean, comfortable rooms featuring traditional local design.',
                 'Authentic Nepali and Gurung cuisine prepared with fresh, local ingredients.',
@@ -33,7 +57,7 @@ const Services = () => {
             />
         </div>
     );
-}
+};
 
 
 const EachList = ({ Odd, Title, BulletPoints, img, Number }) => {
@@ -48,13 +72,13 @@ const EachList = ({ Odd, Title, BulletPoints, img, Number }) => {
     function showNumber() {
         return (
             <div className='w-[20%]'>
-                <h3 className='hero_header !text-transparent bg-gradient-to-b bg-clip-text from-accent_pink to-primary_white'>{Number}.</h3>
+                <h3 className='hero_header !text-transparent bg-gradient-to-b bg-clip-text from-accent_pink to-primary_white number'>{Number}.</h3>
             </div>
         )
 
     }
     return (
-        <div className={`each_list sm:w-[65%] w-[100%] flex items-center ${Odd ? 'self-start' : 'self-end'}`}>
+        <div className={`each_list lg:w-[65%] w-[100%] flex items-center ${Odd ? 'self-start' : 'self-end'}`}>
             <div className='flex w-[100%] items-center'>
                 {!Odd ? showNumber() : null}
                 <div className='flex'>
@@ -72,7 +96,7 @@ const EachList = ({ Odd, Title, BulletPoints, img, Number }) => {
                             ))}
                         </div>
                     </div>
-                     {!Odd ? image() : null}
+                    {!Odd ? image() : null}
                 </div>
                 {Odd ? showNumber() : null}
             </div>
@@ -82,11 +106,25 @@ const EachList = ({ Odd, Title, BulletPoints, img, Number }) => {
 }
 
 const AboutUs = () => {
+
+    const photoContainer = useRef(null);
+    useGSAP(() => {
+        gsap.fromTo('.offer_sign', {
+            yPercent: 10,
+        },
+            {
+                yPercent: -10,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: 'power1.inOut',
+            })
+    })
     return (
-        <section className='layout flex flex-col gap-big'>
-            <div className='flex flex-col sm:flex-row gap-small justify-between'>
-                <PhotoGrid />
-                <div className='w-[100%] sm:w-[50%] flex flex-col gap-big justify-center'>
+        <section className='layout flex flex-col gap-big' id='about_us'>
+            <div className='flex flex-col lg:flex-row gap-small justify-between'>
+                <PhotoGrid ref={photoContainer} />
+                <div className='w-[100%] lg:w-[50%] flex flex-col gap-big justify-center'>
                     <p className='para'><span className='mini-header text-secondary_blue'>L</span>ocated in the traditional Gurung village of Siklesh, our family-operated homestay has been serving international guests for over a decade. We specialize in providing authentic cultural experiences and genuine hospitality in the heart of the Annapurna region.</p>
                     <div className='w-[100%]'>
                         <h2 className='mini-header uppercase text-secondary_blue'>Our Commitment</h2>
@@ -97,9 +135,9 @@ const AboutUs = () => {
 
             <div className='flex flex-col gap-small'>
                 <div className='flex items-center justify-center uppercase text-secondary_blue'>
-                    <h2 className="mini-header relative
+                    <h2 className="mini-header relative 
                 ">What we offer</h2>
-                    <img src="/offer_sign.svg" alt="" className='~w-[56px]/[96px] aspect-square' />
+                    <img src="/offer_sign.svg" alt="" className='~w-[56px]/[96px] aspect-square offer_sign' />
                 </div>
                 <Services />
             </div>

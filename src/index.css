@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+html, body {
+    background-color: #fff;
+}
 
 @layer utilities{
     .hero_layout{
@@ -9,7 +12,7 @@
     }
 
     .hero_header{
-        @apply ~text-[48px]/[120px] leading-[100%] font-[600] font-sansita text-primary_white tracking-normal
+        @apply ~text-[52px]/[130px] leading-[100%] font-[600] font-sansita text-primary_white tracking-tight
     }
 
     .big_header{
@@ -18,11 +21,11 @@
 
 
     .para{
-        @apply ~text-[16px]/[24px] font-lato;
+        @apply ~text-[20px]/[24px] font-lato;
     }
 
     .para-small{
-         @apply ~text-[12px]/[20px] font-lato;
+         @apply ~text-[16px]/[20px] font-lato;
     }
     .mini-header{
         @apply ~text-[24px]/[32px];
@@ -59,5 +62,9 @@
 
     p{
         @apply font-lato;
+    }
+
+    .text_gradient{
+        @apply bg-clip-text text-transparent bg-gradient-to-b from-primary_white from-[40%] to-secondary_blue/20 to-[100%]
     }
 }

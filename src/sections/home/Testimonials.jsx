@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { Navigation, Pagination, A11y } from 'swiper/modules';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -10,20 +10,77 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import './testimonials.css'
 import Button from '../../components/Button';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { SplitText } from 'gsap/SplitText';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const Testimonials = () => {
+
+    const testimonialsRef = useRef()
+
+    useGSAP(() => {
+
+        let headerSplit = SplitText.create('.hero_header', {
+            type: "chars",
+            mask: "chars"
+        })
+
+        let descSplit = SplitText.create('.description', {
+            type: "chars",
+            mask: "chars"
+        })
+
+        gsap.from(headerSplit.chars, {
+            scrollTrigger: {
+                trigger: testimonialsRef.current,
+                start: "top 2%",
+                end: "bottom 40%",
+                scrub: true,
+                pin: true
+            },
+            yPercent: 100,
+            stagger: 0.2,
+            ease: "power1.out"
+        })
+        gsap.from(descSplit.chars, {
+            scrollTrigger: {
+                trigger: testimonialsRef.current,
+                start: "top 2%",
+                toggleActions: "play pause resume reset"
+            },
+            autoAlpha: 0,
+            stagger: 0.04,
+            duration: '0.5',
+            ease: 'power1.out'
+        });
+
+        gsap.from('.content', {
+            scrollTrigger: {
+                trigger: testimonialsRef.current,
+                start: "top -5%",
+                toggleActions: "play pause resume reverse"
+            },
+            autoAlpha: 0,
+            yPercent: 30,
+            // stagger: 0.04,
+            duration: '0.5',
+            ease: 'power1.out'
+        });
+
+    }, { scope: testimonialsRef })
     return (
-        <section className='flex flex-col gap-small ~pb-[24px]/[80px]'>
+        <section className='flex flex-col gap-small ~pb-[24px]/[80px] w-full h-full' ref={testimonialsRef} id='testimonials'>
 
             <div className='layout flex flex-col gap-big !pb-0'>
                 {/* heading */}
                 <div className='w-[100%] text-center'>
                     <h2 className='!text-secondary_blue hero_header !uppercase'>Testimonials.</h2>
-                    <p className='para text-end text-primary_black sm:w-[80%]'>let's see what our <span className='text-secondary_blue'>guests</span> have to say.</p>
+                    <p className='para text-end text-primary_black sm:w-[80%] description'>let's see what our <span className='text-secondary_blue'>guests</span> have to say.</p>
                 </div>
 
                 {/* slider buttons */}
-                <div className='w-full flex justify-end'>
+                <div className='w-full flex justify-end content'>
                     <div className='flex gap-small w-fit justify-end bg-red'>
                         <div className='w-[50%] swiper-button-prev-custom'>
                             <i className="fa-solid fa-arrow-left mini-header text-primary_black cursor-pointer "
@@ -39,11 +96,11 @@ const Testimonials = () => {
 
 
 
-            <div className='relative flex flex-col gap-small items-center'>
+            <div className='relative flex flex-col gap-big items-center max-md:min-h-[50vmax] content'>
                 {/* testimonials slider */}
-                <div className='w-full'>
+                <div className='w-full h-full'>
                     <Swiper
-                    className='testimonials'
+                        className='testimonials h-full'
                         // install Swiper modules
                         modules={[Navigation, Pagination, A11y]}
                         spaceBetween={20}
@@ -59,6 +116,17 @@ const Testimonials = () => {
                         onSlideChange={() => console.log('slide change')}
                         breakpoints={{
                             640: {
+                                slidesPerView: 2.5,
+                                spaceBetween: 20,
+                            },
+
+                            800: {
+                                slidesPerView: 3,
+                                spaceBetween: 20,
+                            },
+
+
+                            1400: {
                                 slidesPerView: 3.5,
                                 spaceBetween: 30,
                             }
@@ -87,10 +155,10 @@ function SliderDetails() {
             <div className='h-1 border-b-2 border-b-[#77777]'></div>
             <div className='flex justify-between'>
                 <div className='flex gap-2'>
-                    <img src="siklesh_1.jpg" alt="" className='w-[12%] sm:w-[18%] rounded-full aspect-square' />
-                    <div className='flex flex-col'>
+                    <img src="siklesh_1.jpg" alt="" className='w-[25%] sm:w-[18%] rounded-full aspect-square' />
+                    <div className='flex flex-col justify-center'>
                         <p className='para-small font-bold'>Asal Gurung</p>
-                        <p className='para-small text-[#777777]'>Asal Gurung</p>
+                        <p className='para-small text-[#777777]'>Visitor</p>
                     </div>
                 </div>
             </div>
