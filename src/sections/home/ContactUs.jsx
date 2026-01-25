@@ -28,7 +28,7 @@ function ContactForm() {
             return false;
         }
 
-        if(!number.length!==10){
+        if(number.length!==10){
             seterror('Please enter a valid contact');
             return false;
         }
