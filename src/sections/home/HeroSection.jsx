@@ -95,6 +95,8 @@ const HeroSection = () => {
                         after:content-['']
                         after:inset-0
                         after:translate-y-[-10%]
+                        after:translate-x-[-5%]
+                        after:z-[10]
                         after:bg-[url('/home_icon.svg')]
                         after:absolute
                         after:w-full
@@ -109,6 +111,8 @@ const HeroSection = () => {
                         relative
                         after:content-['']
                         after:absolute
+                        after:top-[20%]
+                        after:rotate-12
                         after:left-[100%]
                         after:bg-[url('/Coffee.svg')]
                         after:text-white
