@@ -16,21 +16,21 @@ import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
 
-const EachRoom = ({ image }) => {
+// const EachRoom = ({ image }) => {
 
-    return (
-        <SwiperSlide className='each_img h-[60%] relative'>
-            <div className='w-full h-full' >
-                <img src="/siklesh_1.jpg" alt="" className='object-cover w-full h-full' />
-            </div>
+//     return (
+//         <SwiperSlide className='each_img h-[60%] relative'>
+//             <div className='w-full h-full' >
+//                 <img src="/siklesh_1.jpg" alt="" className='object-cover w-full h-full' />
+//             </div>
 
 
-            <div className='h-full w-full absolute inset-0 bg-slate-600/40'>
-            </div>
+//             <div className='h-full w-full absolute inset-0 bg-slate-600/40'>
+//             </div>
 
-        </SwiperSlide>
-    )
-}
+//         </SwiperSlide>
+//     )
+// }
 
 
 const RoomDetails = ({ roomName, price }) => {
@@ -114,7 +114,7 @@ const Rooms = () => {
                 toggleActions: "play pause resume reverse"
             },
             autoAlpha: 0,
-            yPercent:30,
+            yPercent: 30,
             // stagger: 0.04,
             duration: 0.5,
             ease: 'power1.out'
@@ -128,7 +128,7 @@ const Rooms = () => {
         <section className='lg:h-[160vmin] sm:h-[80vh] h-[80vh] bg-gradient-to-b from-secondary_blue 
         from-[40%] to-primary_white to-[100%] ~pb-[24px]/[80px] relative overflow-hidden 
         layout-no-lr flex flex-col'
-        id='rooms'
+            id='rooms'
             ref={roomRef}
         >
 
@@ -195,30 +195,15 @@ const Rooms = () => {
                 >
 
                     <SwiperSlide className='h-full'>
-                        <div className='h-[100%] w-full relative'>
-                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
-                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
-                                <Button color={'primary'} text={'Book Now'} />
-                            </div>
-                        </div>
+                        <EachRoom />
                     </SwiperSlide>
 
                     <SwiperSlide className='h-full'>
-                        <div className='h-[100%] w-full relative'>
-                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
-                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
-                                <Button color={'primary'} text={'Book Now'} />
-                            </div>
-                        </div>
+                        <EachRoom />
                     </SwiperSlide>
 
                     <SwiperSlide className='h-full'>
-                        <div className='h-[100%] w-full relative'>
-                            <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
-                            <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
-                                <Button color={'primary'} text={'Book Now'} />
-                            </div>
-                        </div>
+                        <EachRoom />
                     </SwiperSlide>
                 </Swiper>
 
@@ -229,4 +214,17 @@ const Rooms = () => {
     )
 }
 
+
+function EachRoom() {
+    return (
+        <a href='#contact_us'>
+            <div className='h-[100%] w-full relative'>
+                <img src="/siklesh_1.jpg" alt="" className='h-[100%] w-full object-cover absolute inset-0' />
+                <div className='absolute inset-0 flex justify-end items-end ~p-[12px]/[24px] button-container'>
+                    <Button color={'primary'} text={'Book Now'} />
+                </div>
+            </div>
+        </a>
+    )
+}
 export default Rooms

@@ -23,20 +23,20 @@ const Navbar = () => {
         let nowActivePTag = clickedTarget.querySelector("p")
         nowActivePTag.classList.add('active')
         nowActivePTag.classList.remove('non-active')
-        setactiveElement("#",clickedTarget.id)
+        setactiveElement("#", clickedTarget.id)
     }
 
     return (
         <nav className='h-[18vh] w-[100%] layout-no-tb ~py-[8px]/[16px] box-border fixed'>
 
 
-             <div className="w-[20%] h-full justify-start flex md:hidden">
-                    <img
-                        src="/hema_logo.svg"
-                        alt="Hema Home Stay Logo"
-                        className="w-full h-full object-contain"
-                    />
-                </div>
+            <div className="w-[20%] h-full justify-start flex md:hidden">
+                <img
+                    src="/hema_logo.svg"
+                    alt="Hema Home Stay Logo"
+                    className="w-full h-full object-contain"
+                />
+            </div>
 
 
             {/* dekstop nav */}
@@ -60,7 +60,9 @@ const Navbar = () => {
                         <a href='#follow_us' onClick={handleActiveClass} id='social_link'><p className='non-active cursor-pointer'>Socials</p></a>
                     </div>
 
-                    <button className={`~p-[4px]/[16px] para-small bg-primary_white !text-primary_black bg-blend-differencefont-normal inline w-fit`} id='contact_btn'>Contact Us</button>
+                    <a href='#contact_us'>
+                        <button className={`~p-[4px]/[16px] para-small bg-primary_white !text-primary_black bg-blend-differencefont-normal inline w-fit`} id='contact_btn'>Contact Us</button>
+                    </a>
                 </div>
 
             </div>

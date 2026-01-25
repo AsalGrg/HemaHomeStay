@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import Button from '../../components/Button'
 import 'swiper/css';
 import { useGSAP } from '@gsap/react';
@@ -7,10 +7,30 @@ import gsap from 'gsap';
 import CSSRulePlugin from 'gsap/CSSRulePlugin';
 
 const HeroVideo = () => {
+    const videoRef = useRef(null);
+
+    useEffect(() => {
+        if (videoRef.current) {
+            // Attempt to play the video
+            videoRef.current.play().catch(error => {
+                console.log("Autoplay prevented:", error);
+            });
+        }
+    }, []);
+
     return (
         <div className='absolute inset-0 h-[100%] w-[100%]'>
             <div className='w-100 h-100 bg-secondary_blue absolute inset-0 z-0'></div>
-            <video src="/hero-video.mp4" muted autoPlay loop className='w-[100%] h-[100%] object-cover opacity-[78%] brightness-95 contrast bg-secondary_blue z-10'></video>
+            <video 
+                ref={videoRef}
+                src="/hero-video.mp4" 
+                muted 
+                autoPlay 
+                loop 
+                playsInline
+                preload="auto"
+                className='w-[100%] h-[100%] object-cover opacity-[78%] brightness-95 contrast bg-secondary_blue z-10'
+            />
         </div>
     )
 }
@@ -62,7 +82,7 @@ const HeroSection = () => {
             }, "<1.2")
     })
     return (
-        <section className='hero_layout sm:h-[100vh] h-[80vh] bg-secondary_blue flex justify-center items-center relative '
+        <section className='hero_layout sm:h-[100vh] h-[100vh] bg-secondary_blue flex justify-center items-center relative '
             id='hero-section'
         >
             
@@ -100,7 +120,7 @@ const HeroSection = () => {
 
                 <div className='flex flex-col gap-big items-center w-[100%]'>
                     <p className='para text-white text-end w-[100%]' ref={paraText}>A home away from home.</p>
-                    <Button color='primary' text={"Book Now"} />
+                    <a href='#rooms'><Button color='primary' text={"Book Now"} /></a>
                 </div>
             </div>
 

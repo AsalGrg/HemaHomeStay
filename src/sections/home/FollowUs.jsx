@@ -17,14 +17,14 @@ const FollowUs = () => {
         })
 
         let descSplit = SplitText.create('.description', {
-            type: "chars",
+            type: "chars words",
             mask: "chars"
         })
 
         gsap.from(headerSplit.chars, {
             scrollTrigger: {
                 trigger: followUsRef.current,
-                start: "top 2%",
+                start: "top 0%",
                 end: "bottom 40%",
                 scrub: true,
                 pin: true
@@ -40,8 +40,8 @@ const FollowUs = () => {
                 toggleActions: "play pause resume reset"
             },
             autoAlpha: 0,
-            stagger: 0.1,
-            duration: '0.5',
+            stagger: 0.05,
+            duration: '0.2',
             ease: 'power1.out'
         });
 
@@ -62,7 +62,7 @@ const FollowUs = () => {
 
 
     return (
-        <section className='layout flex flex-col gap-big items-center bg-primary_white' id='follow_us' ref={followUsRef}
+        <section className='layout flex flex-col gap-big items-center justify-center bg-primary_white minh-h-[80vh]:' id='follow_us' ref={followUsRef}
         >
             <div className='w-[100%] text-center flex flex-col gap-small'>
                 <h2 className='!text-secondary_blue hero_header text-center !uppercase'>Follow Our <br /><span className='text-primary_black'>Journey.</span></h2>
@@ -81,9 +81,9 @@ const FollowUs = () => {
 
 function EachSocialMedia({ src, target="#" }) {
     return (
-        <a href={target} target="_blank" rel="noopener noreferrer" className='content'>
-            <div className="rounded-lg bg-gradient-to-b from-primary_white from-[92%] shadow-md to-[100%] to-accent_pink/[20] backdrop-blur-xl flex items-center h-[100%] aspect-square cursor-pointer">
-                <img src={src} alt="" className="h-full" />
+        <a href={target} target="_blank" rel="noopener noreferrer" className='content h-full'>
+            <div className="rounded-lg bg-gradient-to-b from-primary_white from-[92%] shadow-md to-[100%] to-accent_pink/[20] backdrop-blur-xl flex items-center h-[100%] w-[100%] aspect-square cursor-pointer">
+                <img src={src} alt="" className="h-full w-[100%]" />
             </div>
         </a>
     )

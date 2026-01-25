@@ -71,7 +71,7 @@ const AboutSiklesh = () => {
                     <h2 className='big_header'>Sikles</h2>
                 </div>
 
-                <div className='absolute w-full flex items-end justify-center translate-y-[50%] bottom-0 h-fit'>
+                <div className='absolute w-full flex items-end justify-center translate-y-[50%] bottom-0 h-fit content'>
                     <Button color={'primary'} text={"View More"} />
                 </div>
             </div>

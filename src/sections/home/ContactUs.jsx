@@ -155,7 +155,7 @@ const ContactUs = () => {
 
 
     return (
-        <section className='layout bg-secondary_blue flex flex-col gap-big'>
+        <section className='layout bg-secondary_blue flex flex-col gap-big' id='contact_us'>
             <div className='w-[100%] text-center flex flex-col gap-small'>
                 <h2 className='!text-primary_white hero_header text-center !uppercase'>Contact Us.</h2>
                 <p className='para text-end text-primary_white sm:w-[80%]'>get touch in with us for <span className='text-accent_yellow'>bookings</span> or any <span className='text-accent_yellow'>inquiries</span> </p>
