@@ -16,6 +16,7 @@ import { CSSRulePlugin } from "gsap/CSSRulePlugin";
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import Lenis from 'lenis'
+import { Route, Routes } from 'react-router-dom'
 
 
 function App() {
@@ -38,21 +39,9 @@ function App() {
   const [count, setCount] = useState(0)
   return (
 
-    <>
-      <header className='relative z-50'>
-        <Navbar />
-      </header>
-      <main>
-        <Home />
-        <AboutUs />
-        <Rooms />
-        <Testimonials />
-        <AboutSiklesh />
-        <FollowUs />
-        <ContactUs />
-        <Footer />
-      </main>
-    </>
+    <Routes>
+      <Route path='/' element={<Home />} />
+    </Routes>
 
   )
 }

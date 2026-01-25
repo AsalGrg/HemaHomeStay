@@ -128,6 +128,7 @@ const Rooms = () => {
         <section className='lg:h-[160vmin] sm:h-[80vh] h-[80vh] bg-gradient-to-b from-secondary_blue 
         from-[40%] to-primary_white to-[100%] ~pb-[24px]/[80px] relative overflow-hidden 
         layout-no-lr flex flex-col'
+        id='rooms'
             ref={roomRef}
         >
 

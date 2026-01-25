@@ -62,14 +62,15 @@ const FollowUs = () => {
 
 
     return (
-        <section className='layout flex flex-col gap-big items-center bg-primary_white' id='follow_us' ref={followUsRef}>
+        <section className='layout flex flex-col gap-big items-center bg-primary_white' id='follow_us' ref={followUsRef}
+        >
             <div className='w-[100%] text-center flex flex-col gap-small'>
                 <h2 className='!text-secondary_blue hero_header text-center !uppercase'>Follow Our <br /><span className='text-primary_black'>Journey.</span></h2>
                 <p className='para text-end text-primary_black sm:w-[80%] description'>Follow us on <span className='text-secondary_blue'>instagram</span> to keep up with our latest posts.</p>
             </div>
 
             <div className='sm:h-[15vh] w-[100%] content flex md:w-[50%] gap-small items-center justify-center'>
-                <EachSocialMedia src="/instagram.svg" target="" />
+                <EachSocialMedia src="/instagram.svg" target="https://www.instagram.com/sikles.hemahomestay/?hl=en" />
                 <EachSocialMedia src="/facebook.svg" target="https://www.facebook.com/p/Sikles-Hema-Homestay-100078932164820/" />
                 <EachSocialMedia src="/tiktok.svg" />
                 <EachSocialMedia src="/google.svg" />
@@ -78,7 +79,7 @@ const FollowUs = () => {
     )
 }
 
-function EachSocialMedia({ src, target }) {
+function EachSocialMedia({ src, target="#" }) {
     return (
         <a href={target} target="_blank" rel="noopener noreferrer" className='content'>
             <div className="rounded-lg bg-gradient-to-b from-primary_white from-[92%] shadow-md to-[100%] to-accent_pink/[20] backdrop-blur-xl flex items-center h-[100%] aspect-square cursor-pointer">
